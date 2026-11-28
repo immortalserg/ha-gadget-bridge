@@ -1,0 +1,3 @@
+# Huami minute history
+
+Reference: Gadgetbridge historical GitHub mirror, FetchActivityOperation.java, blob 4c2bc4bccd27812249b57b793135bda5af19c6c9. Four-byte records contain raw activity kind, intensity, minute steps, and raw heart rate. Eight-byte records append unknown1, sleep, deep sleep, and REM fields. The decoder preserves these four extra bytes without interpreting their units or validity. The first timestamp comes from the transfer response, not the requested date. Each subsequent record advances one minute in UTC. Sample size must be supplied by the device profile, not guessed from payload length. Raw heart rate and minute steps must not be published as live measurements. Transport, checksum, per-model interpretation and persistence are not yet wired.
